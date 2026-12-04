@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#1458e8"><meta name="description" content="Konpurtepa aholisi uchun mahalliy e'lonlar platformasi.">
+  <title>Konpurtepa Savdo</title><link rel="manifest" href="manifest.json"><link rel="icon" href="assets/icon.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app-shell">
+<header class="topbar"><a class="brand" href="#home" aria-label="Bosh sahifa"><span class="brand-mark">K</span><span>KONPURTEPA <b>SAVDO</b></span></a><div class="top-actions"><button class="icon-btn" id="notifyBtn" aria-label="Bildirishnomalar">♧</button><button class="avatar small" id="topProfile">?</button></div></header>
+<div class="search-row"><label class="searchbox"><span>⌕</span><input id="searchInput" placeholder="Nima qidiryapsiz?" autocomplete="off"><button id="clearSearch" aria-label="Tozalash">×</button></label><button class="filter-btn" id="filterBtn">Filtr</button></div>
+<main id="mainContent">
+<section class="page active" id="page-home">
+<div class="hero"><div><span class="eyebrow">MAHALLIY E'LONLAR PLATFORMASI</span><h1>Konpurtepada savdo endi yanada qulay!</h1><p>Kerakli mahsulotni toping yoki o‘zingiznikini soting.</p><span class="local-pill"><i></i> Faqat Konpurtepa uchun</span></div><div class="hero-art" aria-hidden="true"><div class="bag bag-a"></div><div class="bag bag-b"></div></div></div>
+<div class="section-head"><div><h2>Kategoriyalar</h2><p>Kerakli bo‘limni tanlang</p></div><button class="text-btn" id="allCategories">Barchasi →</button></div>
+<div class="categories" id="categories"></div>
+<div class="section-head listings-head"><div><h2>Yaqinda joylangan e'lonlar</h2><p>Mahallangizdagi yangi takliflar</p></div><button class="text-btn" id="allListings">Barchasi →</button></div>
+<div class="listing-grid" id="homeListings"></div>
+<div class="empty-state hidden" id="homeEmpty"><div class="empty-icon">⌕</div><h3>Hozircha e'lonlar yo‘q</h3><p>Birinchi e'lonni siz joylashtiring.</p></div>
+</section>
+<section class="page" id="page-listings"><div class="page-title"><div><h1>E'lonlar</h1><p>Barcha mahalliy takliflar</p></div><select id="sortSelect"><option value="new">Avval yangilari</option><option value="low">Arzonidan</option><option value="high">Qimmatidan</option></select></div><div class="category-chips" id="categoryChips"></div><div class="listing-grid" id="allListingsGrid"></div><div class="empty-state hidden" id="listingsEmpty"><div class="empty-icon">⌕</div><h3>E'lon topilmadi</h3><p>Qidiruv yoki filtrni o‘zgartirib ko‘ring.</p></div></section>
+<section class="page" id="page-favorites"><div class="page-title"><div><h1>Sevimlilar</h1><p>Saqlab qo‘ygan e'lonlaringiz</p></div></div><div class="listing-grid" id="favoritesGrid"></div><div class="empty-state" id="favoritesEmpty"><div class="empty-icon">♡</div><h3>Hali sevimlilar yo‘q</h3><p>Yoqtirgan e'lonlaringizni ♡ orqali saqlang.</p></div></section>
+<section class="page" id="page-chat"><div class="page-title"><div><h1>Xabarlar</h1><p>Sotuvchilar bilan yozishmalar</p></div></div><div id="chatList" class="chat-list"></div><div class="empty-state" id="chatEmpty"><div class="empty-icon">▢</div><h3>Hozircha suhbatlar yo‘q</h3><p>Mahsulot e'lonidan sotuvchiga yozishingiz mumkin.</p></div></section>
+<section class="page" id="page-profile"><div id="profileContent"></div></section>
+<section class="page" id="page-post"><div class="page-title"><div><h1>Yangi e'lon</h1><p>Mahsulotingiz haqida ma'lumot kiriting</p></div></div><form id="listingForm" class="form-card"><label class="upload-box" for="photos"><span class="upload-symbol">＋</span><b>Rasmlar qo‘shish</b><small>1–10 ta rasm, JPG yoki PNG</small><input id="photos" type="file" accept="image/*" multiple></label><div class="photo-preview" id="photoPreview"></div><label>Mahsulot nomi <em>*</em><input name="title" required maxlength="90" placeholder="Masalan: iPhone 13"></label><div class="form-two"><label>Narxi (so‘m) <em>*</em><input name="price" type="number" min="0" required placeholder="2000000"></label><label>Holati <em>*</em><select name="condition"><option value="used">Ishlatilgan</option><option value="new">Yangi</option></select></label></div><label>Kategoriya <em>*</em><select name="category" id="postCategory" required></select></label><label>Batafsil tavsif <em>*</em><textarea name="description" required maxlength="3000" rows="5" placeholder="Mahsulot haqida batafsil yozing..."></textarea></label><label>Guzar <em>*</em><select name="district" id="postDistrict" required></select></label><label class="checkline"><input type="checkbox" name="otherDistrict"> Boshqa hudud</label><label id="otherAddressWrap" class="hidden">Manzilni batafsil yozing <em>*</em><textarea name="otherAddress" rows="2" placeholder="Masalan: Bodomhayot, 3-ko‘cha, 12-uy"></textarea></label><label class="checkline"><input type="checkbox" name="showPhone"> Telefon raqamimni ko‘rsatish</label><label id="phoneWrap" class="hidden">Telefon raqami<input name="phone" type="tel" placeholder="+998 90 123 45 67"></label><button class="primary-btn full" type="submit">E'lonni joylash</button><p class="form-note">E'lon joylash orqali platforma qoidalariga rozilik bildirasiz. Savdo kelishuvi xaridor va sotuvchi o‘rtasida amalga oshiriladi.</p></form></section>
+</main>
+<nav class="bottom-nav" aria-label="Asosiy menyu"><button data-page="home" class="nav-item active"><span class="nav-icon">⌂</span><small>Bosh sahifa</small></button><button data-page="listings" class="nav-item"><span class="nav-icon">▤</span><small>E'lonlar</small></button><button data-page="post" class="nav-add" aria-label="E'lon joylash">＋</button><button data-page="chat" class="nav-item"><span class="nav-icon">▢</span><small>Chat</small></button><button data-page="profile" class="nav-item"><span class="nav-icon">♙</span><small>Profil</small></button></nav>
+</div>
+<div class="modal-backdrop hidden" id="modalBackdrop"><section class="modal" id="modal" role="dialog" aria-modal="true"><button class="modal-close" id="modalClose">×</button><div id="modalBody"></div></section></div>
+<div class="toast" id="toast" role="status"></div>
+<script type="module" src="app.js"></script>
+</body></html>

@@ -38,4 +38,36 @@ async function resetDesign(){const d={logo_url:'',brand_name:'KONPURTEPA SAVDO',
 async function renderAdminListings(){const box=$('#adminTabContent');const {data,error}=await supabase.from('listings').select('*').order('created_at',{ascending:false}).limit(100);if(error)return box.innerHTML=`<div class="admin-card">${esc(error.message)}</div>`;box.innerHTML=`<div class="admin-card"><h3>E’lonlar (${data.length})</h3>${data.map(x=>`<div class="chat-row"><span style="flex:1"><b>${esc(x.title)}</b><small>${esc(x.district)} · ${esc(x.status)}</small></span><button class="secondary-btn" data-remove-listing="${x.id}">O‘chirish</button></div>`).join('')}</div>`}
 function bind(){document.addEventListener('click',async e=>{const nav=e.target.closest('[data-page]');if(nav){go(nav.dataset.page);return}const cat=e.target.closest('[data-category]');if(cat){selectedCategory=cat.dataset.category;go('listings');renderCategories();return}const chip=e.target.closest('[data-chip]');if(chip){selectedCategory=chip.dataset.chip;renderCategories();renderListings();return}const fav=e.target.closest('[data-fav]');if(fav){await toggleFavorite(fav.dataset.fav);return}const op=e.target.closest('[data-open]');if(op){openListing(op.dataset.open);return}const conv=e.target.closest('[data-conversation]');if(conv){openConversation(conv.dataset.conversation);return}const at=e.target.closest('[data-admin-tab]');if(at){at.dataset.adminTab==='design'?renderDesignPanel():renderAdminListings();return}const del=e.target.closest('[data-remove-listing]');if(del&&profile?.role==='admin'){if(!confirm('Ushbu e’lon o‘chirilsinmi?'))return;const {error}=await supabase.from('listings').delete().eq('id',del.dataset.removeListing);if(error)toast(error.message);else{toast('E’lon o‘chirildi');refreshListings();renderAdminListings()}return}});
 $('#searchInput').addEventListener('input',e=>{searchTerm=e.target.value;renderListings()});$('#clearSearch').onclick=()=>{$('#searchInput').value='';searchTerm='';renderListings()};$('#sortSelect').onchange=renderListings;$('#allCategories').onclick=()=>go('listings');$('#allListings').onclick=()=>go('listings');$('#filterBtn').onclick=()=>modal(`<div class="detail-content"><h2>Filtr</h2><label>Kategoriya<select id="modalCategory"><option>Barchasi</option>${CATEGORIES.map(c=>`<option>${esc(c[0])}</option>`).join('')}</select></label><label>Guzar<select id="modalDistrict"><option>Barchasi</option>${DISTRICTS.map(d=>`<option>${esc(d)}</option>`).join('')}</select></label><button class="primary-btn full" id="applyFilter">Qo‘llash</button></div>`);$('#favoritesBtn').onclick=()=>go('favorites');$('#notifyBtn').onclick=()=>toast('Hozircha yangi bildirishnomalar yo‘q');$('#notifyBtn').setAttribute('aria-label','Bildirishnomalar');$('#topProfile').onclick=()=>go('profile');$('#modalClose').onclick=closeModal;$('#modalBackdrop').onclick=e=>{if(e.target.id==='modalBackdrop')closeModal()};$('#listingForm').onsubmit=saveListing;$('#photos').onchange=e=>{selectedPhotos=[...e.target.files].slice(0,10);$('#photoPreview').innerHTML=selectedPhotos.map(f=>`<img src="${URL.createObjectURL(f)}" alt="">`).join('')};$('input[name="showPhone"]').onchange=e=>$('#phoneWrap').classList.toggle('hidden',!e.target.checked);$('#postDistrict').onchange=e=>$('#otherAddressWrap').classList.toggle('hidden',e.target.value!=='Boshqa hudud');$('#profileContent').addEventListener('click',async e=>{if(e.target.id==='googleLogin')signIn();if(e.target.id==='signOut'){await supabase.auth.signOut();session=null;profile=null;favorites.clear();renderProfile();toast('Hisobdan chiqildi')}if(e.target.id==='editProfile')editProfile();if(e.target.id==='openAdmin')go('admin')});$('#modalBody').addEventListener('click',e=>{if(e.target.id==='contactSeller')startConversation(e.target.dataset.seller,e.target.dataset.listing);if(e.target.id==='applyFilter'){selectedCategory=$('#modalCategory').value;selectedDistrict=$('#modalDistrict').value;renderCategories();renderListings();closeModal()}});$('#adminContent').addEventListener('click',e=>{if(e.target.id==='saveDesign')saveDesign();if(e.target.id==='resetDesign')resetDesign()})}
-renderCategories();renderListings();bind();loadSettings();refreshSession();refreshListings();if(isSupabaseConfigured){supabase.auth.onAuthStateChange(async(_event,s)=>{session=s;profile=null;if(s){try{await ensureProfile();await loadFavorites()}catch(e){console.error(e)}}else{favorites.clear();if(liveChannel)supabase.removeChannel(liveChannel);liveChannel=null}renderProfile()})}else console.info('Demo rejim: Supabase URL va key kiritilmagan.');if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(console.warn);
+renderCategories();renderListings();bind();loadSettings();refreshSession();refreshListings();if (isSupabaseConfigured) {
+  supabase.auth.onAuthStateChange((_event, s) => {
+    session = s;
+    profile = null;
+
+    if (!s) {
+      favorites.clear();
+
+      if (liveChannel) {
+        supabase.removeChannel(liveChannel);
+        liveChannel = null;
+      }
+
+      renderProfile();
+      return;
+    }
+
+    renderProfile();
+
+    setTimeout(async () => {
+      try {
+        await ensureProfile();
+        await loadFavorites();
+        renderProfile();
+      } catch (e) {
+        console.error('Auth/profile error:', e);
+        toast('Profil ma’lumotlarini yuklab bo‘lmadi');
+        renderProfile();
+      }
+    }, 0);
+  });
+}
+else console.info('Demo rejim: Supabase URL va key kiritilmagan.');if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(console.warn);

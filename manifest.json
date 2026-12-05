@@ -1,12 +1,12 @@
 {
-  "name": "Konpurtepa Savdo",
+  "name": "KONPURTEPA SAVDO",
   "short_name": "K Savdo",
-  "description": "Konpurtepa aholisi uchun mahalliy e'lonlar platformasi",
+  "description": "Konpurtepa aholisi uchun mahalliy e’lonlar platformasi",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#f5f7fc",
-  "theme_color": "#1458e8",
+  "background_color": "#f8fbfa",
+  "theme_color": "#f8fbfa",
   "icons": [{"src":"assets/icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]
 }
